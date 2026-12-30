@@ -1,0 +1,12 @@
+# Preserve reviewed upstream license bytes, including their original line endings.
+docs/licenses/** -text
+LICENSE text eol=lf
+configs/*.patch -text
+# Content hashes refer to the exact bytes on every checkout platform.
+apps/netron/** -text
+configs/*.lock -text
+configs/native-*.json -text
+reports/netron-viewer-install.json -text
+# Native shell entry points must also work after a Windows Git checkout.
+*.sh text eol=lf
+*.command text eol=lf

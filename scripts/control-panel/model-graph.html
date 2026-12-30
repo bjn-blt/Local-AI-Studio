@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Model graph · Local AI Studio</title>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+  <link rel="stylesheet" href="/model-graph.css?v=software-audit-1">
+  <link rel="stylesheet" href="/model-structure-canvas.css?v=software-audit-1">
+</head>
+<body>
+  <header class="graph-intro"><div><span class="graph-mark">AI</span><div><h1>Model graph</h1><p>Explore installed models, their components, tensors and recorded computation graphs.</p></div></div><a href="/">Back to Studio</a></header>
+  <section class="graph-selection" aria-label="Choose a model graph">
+    <label>Model<select id="graph-model" disabled></select></label>
+    <label>Component<select id="graph-component" disabled></select></label>
+    <button type="button" id="graph-load" disabled>Load graph</button>
+    <details class="graph-help"><summary>About this view</summary><p>Every registered installed model is available here. Choose All components for a model map, then open a component or configured pipeline stage. Select a node to inspect it, open groups to drill down, and use Find to search stored tensors. Pages keep large models manageable.</p><p>GGUF and Safetensors show actual tensor-name groups and shapes. Their lines mean containment, not execution order. Opaque checkpoints show registered component metadata; they are never unpickled or run. Pipeline maps show declared stage selections rather than invented model connections.</p><p>Supported ONNX components open the actual Netron operator graph. This full-file viewer retains its 384 MiB limit and 2 GiB free-RAM requirement; larger ONNX files use bounded metadata maps. Drag to pan, use the zoom controls or Ctrl/Shift + wheel, and open Model details for inspection. Fullscreen keeps the current view.</p><p>No model is uploaded, installed or executed. Unload the view or close this page when finished; browser garbage collection determines when its memory is reclaimed.</p></details>
+  </section>
+  <main id="graph-workspace" class="graph-workspace" aria-label="Interactive model graph">
+    <div class="graph-toolbar" aria-label="Graph controls">
+      <span id="graph-title" class="graph-title">No graph loaded</span>
+      <span id="graph-kind" class="graph-kind">No view loaded</span>
+      <div class="graph-tool-group"><button type="button" data-graph-command="zoom-out" disabled aria-label="Zoom out">−</button><button type="button" data-graph-command="zoom-in" disabled aria-label="Zoom in">+</button><button type="button" data-graph-command="actual-size" disabled>Actual size</button><button type="button" data-graph-command="find" disabled>Find</button><button type="button" data-graph-command="properties" disabled>Model details</button></div>
+      <div class="graph-tool-group graph-display-controls"><button type="button" id="graph-focus" aria-pressed="false">Focus mode</button><button type="button" id="graph-fullscreen">Fullscreen</button><button type="button" id="graph-unload" disabled>Unload</button></div>
+    </div>
+    <div id="graph-frame-host" class="graph-frame-host">
+      <div id="graph-empty" class="graph-empty"><h2 id="graph-empty-title">Choose an installed model</h2><p id="graph-empty-detail">Explore its registered components and tensor structure, or its recorded ONNX graph. Your task settings stay unchanged.</p></div>
+    </div>
+    <div class="graph-status-bar"><span id="graph-status" role="status" aria-live="polite">Loading available graph models…</span><span class="graph-hint">Drag to pan · Shift/Ctrl + wheel to zoom · Esc exits fullscreen</span></div>
+  </main>
+  <footer class="graph-footer"><span>Local only · Read-only exploration</span><span>Netron 9.3.2 · <a href="https://github.com/lutzroeder/netron/blob/v9.3.2/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></span></footer>
+  <script src="/model-structure-canvas.js?v=software-audit-1"></script>
+  <script src="/model-graph.js?v=software-audit-1"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# CUDA12/cuDNN9 ORT provider, loaded process-locally by the existing TTS venv.
+# Keep these shared dependencies aligned with the locked CPU environment.
+onnxruntime-gpu==1.23.2
+numpy==2.5.4
+flatbuffers==25.12.19
+packaging==26.3
+protobuf==7.36.2
+coloredlogs==15.0.1
+sympy==1.14.0

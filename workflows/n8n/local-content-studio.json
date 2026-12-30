@@ -1,0 +1,309 @@
+{
+  "name": "Local AI Studio - complete animated content studio",
+  "active": false,
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "settings",
+      "name": "Studio settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "studio_url",
+              "name": "studio_url",
+              "type": "string",
+              "value": "http://127.0.0.1:8002"
+            },
+            {
+              "id": "kind",
+              "name": "kind",
+              "type": "string",
+              "value": "pipeline"
+            },
+            {
+              "id": "input",
+              "name": "input",
+              "type": "object",
+              "value": "{\"topic\": \"\", \"scenes\": 2, \"preset\": \"balanced\", \"animate\": true, \"music\": true}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "submit",
+      "name": "Queue Studio task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Studio settings').first().json.studio_url + '/jobs' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { kind: $json.kind, input: $json.input } }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "name": "Wait briefly",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "poll",
+      "name": "Read Studio status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "url": "={{ $('Studio settings').first().json.studio_url + '/jobs/' + $('Queue Studio task').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "done",
+      "name": "Completed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "completed",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "terminal",
+      "name": "Stopped or failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "terminal",
+              "leftValue": "={{ ['failed','cancelled','interrupted'].includes($json.status) ? 'yes' : 'no' }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "error",
+      "name": "Report task failure",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        160
+      ],
+      "parameters": {
+        "errorMessage": "={{ 'Studio task ' + $json.id + ': ' + $json.status + ' - ' + ($json.error || 'Read its queue log') }}"
+      }
+    },
+    {
+      "id": "result",
+      "name": "Read Studio result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        -140
+      ],
+      "parameters": {
+        "url": "={{ $('Studio settings').first().json.studio_url + '/jobs/' + $('Queue Studio task').first().json.id + '/result' }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "notes",
+      "name": "Connection and license notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -380
+      ],
+      "parameters": {
+        "content": "User-owned n8n connector, not an embedded/redistributed n8n editor. Set kind/input using GET /models or /model-catalog. model_id and supported tuning belong in input. Blank input is intentional. Windows native n8n on this PC can use Studio loopback. Remote/Cloud/Docker loopback points to a different computer/container: no public tunnel/listener is created. Stopping this workflow does not cancel an accepted Studio task; explicitly POST /jobs/{id}/cancel with {}. Review outputs before publishing. This template is inactive and contains no credentials.",
+        "height": 260,
+        "width": 960
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Studio settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Studio settings": {
+      "main": [
+        [
+          {
+            "node": "Queue Studio task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue Studio task": {
+      "main": [
+        [
+          {
+            "node": "Wait briefly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait briefly": {
+      "main": [
+        [
+          {
+            "node": "Read Studio status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Studio status": {
+      "main": [
+        [
+          {
+            "node": "Completed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Completed?": {
+      "main": [
+        [
+          {
+            "node": "Read Studio result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stopped or failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stopped or failed?": {
+      "main": [
+        [
+          {
+            "node": "Report task failure",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait briefly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 3900
+  },
+  "pinData": {},
+  "tags": []
+}

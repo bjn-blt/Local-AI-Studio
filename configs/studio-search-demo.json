@@ -1,0 +1,7 @@
+{
+  "documents": [
+    {"id": "gpu", "text": "Studio runs one model job at a time. CUDA executes compatible neural networks on the NVIDIA GPU. Model loading and some preprocessing still need system RAM."},
+    {"id": "models", "text": "Choose a compatible model and bounded inference controls in Create something. Model internals explains architecture, components, hashes and licenses. Compatible imports require the correct adapter and complete weights."},
+    {"id": "n8n", "text": "An existing native n8n instance can submit Studio jobs over loopback. The optional Studio-owned n8n uses separate project storage and port 5680. Remote n8n requires a separately configured authenticated connection."}
+  ]
+}

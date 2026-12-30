@@ -1,0 +1,853 @@
+{
+  "version": 1,
+  "description": "Optional native model packs. Explicit download and model license acceptance are required. Runtime preparation is separate.",
+  "disk_reserve_bytes": 80530636800,
+  "maximum_file_bytes": 10000000000,
+  "packs": [
+    {
+      "id": "qwen35-4b",
+      "name": "Qwen 3.5 4B",
+      "model_id": "qwen35-4b",
+      "runtime": "ollama",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://ollama.com/library/qwen3.5",
+        "revision": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "files": [
+        {
+          "path": "models/llm/blobs/sha256-d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "bytes": 1088,
+          "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/manifests/sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+        },
+        {
+          "path": "models/llm/blobs/sha256-788a4d94bc3f431ac0cd067005be4b838a09330427962952420b05d10ecf84db",
+          "bytes": 177,
+          "sha256": "788a4d94bc3f431ac0cd067005be4b838a09330427962952420b05d10ecf84db",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:788a4d94bc3f431ac0cd067005be4b838a09330427962952420b05d10ecf84db"
+        },
+        {
+          "path": "models/llm/blobs/sha256-e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60",
+          "bytes": 675569120,
+          "sha256": "e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60"
+        },
+        {
+          "path": "models/llm/blobs/sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+          "bytes": 2648593216,
+          "sha256": "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"
+        },
+        {
+          "path": "models/llm/blobs/sha256-b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "bytes": 13,
+          "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        },
+        {
+          "path": "models/llm/blobs/sha256-50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "bytes": 11343,
+          "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+        },
+        {
+          "path": "models/llm/blobs/sha256-9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "bytes": 65,
+          "sha256": "9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff"
+        }
+      ],
+      "runtime_note": "Configure an official local Ollama executable before inference.",
+      "ollama": {
+        "name": "qwen3.5:4b",
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "manifest_path": "models/llm/blobs/sha256-d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      }
+    },
+    {
+      "id": "qwen35-2b",
+      "name": "Qwen 3.5 2B",
+      "model_id": "qwen35-2b",
+      "runtime": "ollama",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://ollama.com/library/qwen3.5:2b",
+        "revision": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a"
+      },
+      "files": [
+        {
+          "path": "models/llm/blobs/sha256-0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+          "bytes": 1088,
+          "sha256": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/manifests/sha256:0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a"
+        },
+        {
+          "path": "models/llm/blobs/sha256-0f7af3a2d4145d7e4dbc9dbab778ac7a6aee7104fb93570c047726b5a816781f",
+          "bytes": 175,
+          "sha256": "0f7af3a2d4145d7e4dbc9dbab778ac7a6aee7104fb93570c047726b5a816781f",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:0f7af3a2d4145d7e4dbc9dbab778ac7a6aee7104fb93570c047726b5a816781f"
+        },
+        {
+          "path": "models/llm/blobs/sha256-5ddf560e34046fd958b2576324f2a9b57d70f297afe6526958d60a23f3bfc20b",
+          "bytes": 671372768,
+          "sha256": "5ddf560e34046fd958b2576324f2a9b57d70f297afe6526958d60a23f3bfc20b",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:5ddf560e34046fd958b2576324f2a9b57d70f297afe6526958d60a23f3bfc20b"
+        },
+        {
+          "path": "models/llm/blobs/sha256-e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+          "bytes": 2012012448,
+          "sha256": "e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7"
+        },
+        {
+          "path": "models/llm/blobs/sha256-b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "bytes": 13,
+          "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        },
+        {
+          "path": "models/llm/blobs/sha256-50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "bytes": 11343,
+          "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+        },
+        {
+          "path": "models/llm/blobs/sha256-9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "bytes": 65,
+          "sha256": "9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff"
+        }
+      ],
+      "runtime_note": "Configure an official local Ollama executable before inference.",
+      "ollama": {
+        "name": "qwen3.5:2b",
+        "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+        "manifest_path": "models/llm/blobs/sha256-0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a"
+      }
+    },
+    {
+      "id": "sdxl-lightning-4step",
+      "name": "SDXL Lightning 4-step",
+      "model_id": "sdxl-lightning-4step",
+      "runtime": "comfyui",
+      "license": "CreativeML Open RAIL++-M",
+      "provenance": {
+        "url": "https://huggingface.co/ByteDance/SDXL-Lightning",
+        "revision": "c9a24f48e1c025556787b0c58dd67a091ece2e44"
+      },
+      "files": [
+        {
+          "path": "models/image/checkpoints/sdxl_lightning_4step.safetensors",
+          "bytes": 6938040682,
+          "sha256": "e0d996ee0013e79d9d3561f50fcafb9a17e3ff07b780358e3b66d67932c4d490",
+          "url": "https://huggingface.co/ByteDance/SDXL-Lightning/resolve/c9a24f48e1c025556787b0c58dd67a091ece2e44/sdxl_lightning_4step.safetensors"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "sdxl-lightning-8step",
+      "name": "SDXL Lightning 8-step",
+      "model_id": "sdxl-lightning-8step",
+      "runtime": "comfyui",
+      "license": "CreativeML Open RAIL++-M",
+      "provenance": {
+        "url": "https://huggingface.co/ByteDance/SDXL-Lightning",
+        "revision": "c9a24f48e1c025556787b0c58dd67a091ece2e44"
+      },
+      "files": [
+        {
+          "path": "models/image/checkpoints/sdxl_lightning_8step.safetensors",
+          "bytes": 6938040682,
+          "sha256": "43f0501ac4ffcef84f3fc32a47779f24c181647fa97ef7f5ec4428107d732ae9",
+          "url": "https://huggingface.co/ByteDance/SDXL-Lightning/resolve/c9a24f48e1c025556787b0c58dd67a091ece2e44/sdxl_lightning_8step.safetensors"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "ltxv-2b-098-distilled",
+      "name": "LTX Video 2B 0.9.8 distilled",
+      "model_id": "ltxv-2b-098-distilled",
+      "runtime": "comfyui",
+      "license": "LTXV Open Weights 0.X; shared T5 Apache-2.0",
+      "provenance": {
+        "url": "https://huggingface.co/Lightricks/LTX-Video",
+        "revision": "8984fa25007f376c1a299016d0957a37a2f797bb"
+      },
+      "files": [
+        {
+          "path": "models/video/checkpoints/ltxv-2b-0.9.8-distilled-fp8.safetensors",
+          "bytes": 4461695684,
+          "sha256": "d6d8fa8ed3a98346787c2503ac80fb5d7cebcf80e356b79a2ba361fbadf97e15",
+          "url": "https://huggingface.co/Lightricks/LTX-Video/resolve/8984fa25007f376c1a299016d0957a37a2f797bb/ltxv-2b-0.9.8-distilled-fp8.safetensors"
+        },
+        {
+          "path": "models/video/text_encoders/t5xxl_fp8_e4m3fn.safetensors",
+          "bytes": 4893934904,
+          "sha256": "7d330da4816157540d6bb7838bf63a0f02f573fc48ca4d8de34bb0cbfd514f09",
+          "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5/t5xxl_fp8_e4m3fn.safetensors"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "ltxv-2b-096-distilled",
+      "name": "LTX Video 2B 0.9.6 distilled",
+      "model_id": "ltxv-2b-096-distilled",
+      "runtime": "comfyui",
+      "license": "LTXV Open Weights 0.X; shared T5 Apache-2.0",
+      "provenance": {
+        "url": "https://huggingface.co/Lightricks/LTX-Video",
+        "revision": "8984fa25007f376c1a299016d0957a37a2f797bb"
+      },
+      "files": [
+        {
+          "path": "models/video/checkpoints/ltxv-2b-0.9.6-distilled-04-25.safetensors",
+          "bytes": 6340744028,
+          "sha256": "94891bd4bd08de30d484befbfc54fdcffe6d1596a131baad700b9baa5e1de86b",
+          "url": "https://huggingface.co/Lightricks/LTX-Video/resolve/8984fa25007f376c1a299016d0957a37a2f797bb/ltxv-2b-0.9.6-distilled-04-25.safetensors"
+        },
+        {
+          "path": "models/video/text_encoders/t5xxl_fp8_e4m3fn.safetensors",
+          "bytes": 4893934904,
+          "sha256": "7d330da4816157540d6bb7838bf63a0f02f573fc48ca4d8de34bb0cbfd514f09",
+          "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5/t5xxl_fp8_e4m3fn.safetensors"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "ace15-turbo",
+      "name": "ACE-Step 1.5 turbo",
+      "model_id": "ace15-turbo",
+      "runtime": "comfyui",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files",
+        "revision": "6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc"
+      },
+      "files": [
+        {
+          "path": "models/music/diffusion_models/acestep_v1.5_turbo.safetensors",
+          "bytes": 4787825604,
+          "sha256": "3f6e0797fad420a39bd33979eb6e840e30989e34a3794e843d23b60ec6e422d7",
+          "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc/split_files/diffusion_models/acestep_v1.5_turbo.safetensors"
+        },
+        {
+          "path": "models/music/text_encoders/qwen_0.6b_ace15.safetensors",
+          "bytes": 1191588248,
+          "sha256": "fd4590c82153b8ddb67e15a2e7aaa8afa8b83a858c8a9b82a4831063156aa7a7",
+          "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc/split_files/text_encoders/qwen_0.6b_ace15.safetensors"
+        },
+        {
+          "path": "models/music/vae/ace_1.5_vae.safetensors",
+          "bytes": 337431732,
+          "sha256": "6de92e3a862acd287e08b024ac90f0783a8635451b728721a33ff03565bcb2bb",
+          "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc/split_files/vae/ace_1.5_vae.safetensors"
+        },
+        {
+          "path": "models/music/text_encoders/qwen_1.7b_ace15.safetensors",
+          "bytes": 3708523360,
+          "sha256": "ed63e9247d1f55f3ace04fa11e95b085fc82d459c82c5626f0b2e37b91ebd710",
+          "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc/split_files/text_encoders/qwen_1.7b_ace15.safetensors"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "ace15-base",
+      "name": "ACE-Step 1.5 base",
+      "model_id": "ace15-base",
+      "runtime": "comfyui",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files",
+        "revision": "6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc"
+      },
+      "files": [
+        {
+          "path": "models/music/diffusion_models/acestep_v1.5_base.safetensors",
+          "bytes": 4787825604,
+          "sha256": "4177f600501a6d4bd81cadaa0abac557ffd15c54e5c8cb52053cdb24a0844d6b",
+          "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc/split_files/diffusion_models/acestep_v1.5_base.safetensors"
+        },
+        {
+          "path": "models/music/text_encoders/qwen_0.6b_ace15.safetensors",
+          "bytes": 1191588248,
+          "sha256": "fd4590c82153b8ddb67e15a2e7aaa8afa8b83a858c8a9b82a4831063156aa7a7",
+          "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc/split_files/text_encoders/qwen_0.6b_ace15.safetensors"
+        },
+        {
+          "path": "models/music/vae/ace_1.5_vae.safetensors",
+          "bytes": 337431732,
+          "sha256": "6de92e3a862acd287e08b024ac90f0783a8635451b728721a33ff03565bcb2bb",
+          "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc/split_files/vae/ace_1.5_vae.safetensors"
+        },
+        {
+          "path": "models/music/text_encoders/qwen_1.7b_ace15.safetensors",
+          "bytes": 3708523360,
+          "sha256": "ed63e9247d1f55f3ace04fa11e95b085fc82d459c82c5626f0b2e37b91ebd710",
+          "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc/split_files/text_encoders/qwen_1.7b_ace15.safetensors"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "kokoro-82m",
+      "name": "Kokoro 82M",
+      "model_id": "kokoro-82m",
+      "runtime": "tts",
+      "license": "Apache-2.0 model; MIT ONNX wrapper",
+      "provenance": {
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+        "revision": "kokoro-v1.0"
+      },
+      "files": [
+        {
+          "path": "models/speech/kokoro/kokoro-v1.0.onnx",
+          "bytes": 325505369,
+          "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx"
+        },
+        {
+          "path": "models/speech/kokoro/voices-v1.0.bin",
+          "bytes": 28214398,
+          "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin"
+        }
+      ],
+      "runtime_note": "Prepare the isolated speech runtime before inference."
+    },
+    {
+      "id": "piper-ljspeech-high",
+      "name": "Piper LJSpeech high",
+      "model_id": "piper-ljspeech-high",
+      "runtime": "tts",
+      "license": "Voice repository MIT; training dataset public domain; Piper runtime GPL-3.0",
+      "provenance": {
+        "url": "https://huggingface.co/rhasspy/piper-voices",
+        "revision": "5041a7a49ae5b3a0f30e6837769eb03fdbb231bd"
+      },
+      "files": [
+        {
+          "path": "models/speech/piper-ljspeech/en_US-ljspeech-high.onnx",
+          "bytes": 114199011,
+          "sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/en/en_US/ljspeech/high/en_US-ljspeech-high.onnx"
+        },
+        {
+          "path": "models/speech/piper-ljspeech/en_US-ljspeech-high.onnx.json",
+          "bytes": 4970,
+          "sha256": "7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14",
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/en/en_US/ljspeech/high/en_US-ljspeech-high.onnx.json"
+        }
+      ],
+      "runtime_note": "Prepare the isolated speech runtime before inference."
+    },
+    {
+      "id": "kitten-nano",
+      "name": "Kitten TTS Nano 0.8 FP32",
+      "model_id": "kitten-nano",
+      "runtime": "tts",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.8-fp32",
+        "revision": "7a1db645b1f3ab9420761d87428e042b9cec3f26"
+      },
+      "files": [
+        {
+          "path": "models/speech/kitten-nano/kitten_tts_nano_v0_8.onnx",
+          "bytes": 56767095,
+          "sha256": "320564d2615f235de972ca27a7f39551c94185cfa24ca85b07a29084135f1e5e",
+          "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.8-fp32/resolve/7a1db645b1f3ab9420761d87428e042b9cec3f26/kitten_tts_nano_v0_8.onnx"
+        },
+        {
+          "path": "models/speech/kitten-nano/config.json",
+          "bytes": 688,
+          "sha256": "b66006ccbeccd4de5fc3c9272059c47f5725df7215fd889785c03602652fab64",
+          "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.8-fp32/resolve/7a1db645b1f3ab9420761d87428e042b9cec3f26/config.json"
+        },
+        {
+          "path": "models/speech/kitten-nano/voices.npz",
+          "bytes": 3278902,
+          "sha256": "8aa7cee235abb0739cb51e6559685f65a4dacd95568833d05699b1633f519b3f",
+          "url": "https://huggingface.co/KittenML/kitten-tts-nano-0.8-fp32/resolve/7a1db645b1f3ab9420761d87428e042b9cec3f26/voices.npz"
+        }
+      ],
+      "runtime_note": "Prepare the isolated speech runtime before inference."
+    },
+    {
+      "id": "whisper-small",
+      "name": "Whisper small",
+      "model_id": "whisper-small",
+      "runtime": "whisper",
+      "license": "MIT",
+      "provenance": {
+        "url": "https://huggingface.co/Systran/faster-whisper-small",
+        "revision": "536b0662742c02347bc0e980a01041f333bce120"
+      },
+      "files": [
+        {
+          "path": "models/speech/whisper-small/config.json",
+          "bytes": 2370,
+          "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/config.json"
+        },
+        {
+          "path": "models/speech/whisper-small/model.bin",
+          "bytes": 483546902,
+          "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/model.bin"
+        },
+        {
+          "path": "models/speech/whisper-small/tokenizer.json",
+          "bytes": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json"
+        },
+        {
+          "path": "models/speech/whisper-small/vocabulary.txt",
+          "bytes": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+          "url": "https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt"
+        }
+      ],
+      "runtime_note": "Prepare the isolated transcription runtime before inference."
+    },
+    {
+      "id": "whisper-turbo",
+      "name": "Whisper large-v3-turbo",
+      "model_id": "whisper-turbo",
+      "runtime": "whisper",
+      "license": "MIT",
+      "provenance": {
+        "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo",
+        "revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf"
+      },
+      "files": [
+        {
+          "path": "models/speech/whisper-turbo/config.json",
+          "bytes": 2263,
+          "sha256": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e",
+          "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/config.json"
+        },
+        {
+          "path": "models/speech/whisper-turbo/model.bin",
+          "bytes": 1617884929,
+          "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+          "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/model.bin"
+        },
+        {
+          "path": "models/speech/whisper-turbo/preprocessor_config.json",
+          "bytes": 340,
+          "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+          "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/preprocessor_config.json"
+        },
+        {
+          "path": "models/speech/whisper-turbo/tokenizer.json",
+          "bytes": 2710337,
+          "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+          "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/tokenizer.json"
+        },
+        {
+          "path": "models/speech/whisper-turbo/vocabulary.json",
+          "bytes": 1068114,
+          "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+          "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/vocabulary.json"
+        }
+      ],
+      "runtime_note": "Prepare the isolated transcription runtime before inference."
+    },
+    {
+      "id": "hunyuan3d-mini-turbo",
+      "name": "Hunyuan3D mini turbo",
+      "model_id": "hunyuan3d-mini-turbo",
+      "runtime": "comfyui",
+      "license": "Tencent Hunyuan Community; territorial and training/output-use conditions",
+      "provenance": {
+        "url": "https://huggingface.co/tencent/Hunyuan3D-2mini",
+        "revision": "f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6"
+      },
+      "files": [
+        {
+          "path": "models/3d/checkpoints/hunyuan3d-mini-turbo-fp16.safetensors",
+          "bytes": 3822584202,
+          "sha256": "bdbcef30dd0149a281e17d5b5b1fdad1122c904e098a42f3100e04e03c247bc4",
+          "url": "https://huggingface.co/tencent/Hunyuan3D-2mini/resolve/f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6/hunyuan3d-dit-v2-mini-turbo/model.fp16.safetensors"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "hunyuan3d-mini-fast",
+      "name": "Hunyuan3D mini fast",
+      "model_id": "hunyuan3d-mini-fast",
+      "runtime": "comfyui",
+      "license": "Tencent Hunyuan Community; territorial and training/output-use conditions",
+      "provenance": {
+        "url": "https://huggingface.co/tencent/Hunyuan3D-2mini",
+        "revision": "f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6"
+      },
+      "files": [
+        {
+          "path": "models/3d/checkpoints/hunyuan3d-mini-fast-fp16.safetensors",
+          "bytes": 3822584202,
+          "sha256": "2bc48c8168874bb3f3d9bb6699af40517e498d2da3400c9c54dc0f5779875ab3",
+          "url": "https://huggingface.co/tencent/Hunyuan3D-2mini/resolve/f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6/hunyuan3d-dit-v2-mini-fast/model.fp16.safetensors"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "realesrgan-x2",
+      "name": "RealESRGAN x2 Plus",
+      "model_id": "realesrgan-x2",
+      "runtime": "comfyui",
+      "license": "BSD-3-Clause",
+      "provenance": {
+        "url": "https://github.com/xinntao/Real-ESRGAN",
+        "revision": "v0.2.1"
+      },
+      "files": [
+        {
+          "path": "models/image/upscale_models/RealESRGAN_x2plus.pth",
+          "bytes": 67061725,
+          "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "realesrgan-x4",
+      "name": "RealESRGAN x4 Plus",
+      "model_id": "realesrgan-x4",
+      "runtime": "comfyui",
+      "license": "BSD-3-Clause",
+      "provenance": {
+        "url": "https://github.com/xinntao/Real-ESRGAN",
+        "revision": "v0.1.0"
+      },
+      "files": [
+        {
+          "path": "models/image/upscale_models/RealESRGAN_x4plus.pth",
+          "bytes": 67040989,
+          "sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1",
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
+        }
+      ],
+      "runtime_note": "ComfyUI runtime installation and compatible model paths are required separately."
+    },
+    {
+      "id": "qwen3-embedding-06b",
+      "name": "Qwen3 Embedding 0.6B",
+      "model_id": "qwen3-embedding-06b",
+      "runtime": "ollama",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://ollama.com/library/qwen3-embedding",
+        "revision": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+      },
+      "files": [
+        {
+          "path": "models/llm/blobs/sha256-ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+          "bytes": 530,
+          "sha256": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+          "url": "https://registry.ollama.ai/v2/library/qwen3-embedding/manifests/sha256:ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+        },
+        {
+          "path": "models/llm/blobs/sha256-9202febed9e2dadac14bca089be90864571336fa9f4375b690a26ed548957fde",
+          "bytes": 266,
+          "sha256": "9202febed9e2dadac14bca089be90864571336fa9f4375b690a26ed548957fde",
+          "url": "https://registry.ollama.ai/v2/library/qwen3-embedding/blobs/sha256:9202febed9e2dadac14bca089be90864571336fa9f4375b690a26ed548957fde"
+        },
+        {
+          "path": "models/llm/blobs/sha256-06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+          "bytes": 639150592,
+          "sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439",
+          "url": "https://registry.ollama.ai/v2/library/qwen3-embedding/blobs/sha256:06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439"
+        }
+      ],
+      "runtime_note": "Configure an official local Ollama executable before inference.",
+      "ollama": {
+        "name": "qwen3-embedding:0.6b",
+        "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+        "manifest_path": "models/llm/blobs/sha256-ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+      }
+    },
+    {
+      "id": "nomic-embed-v15",
+      "name": "Nomic Embed Text v1.5",
+      "model_id": "nomic-embed-v15",
+      "runtime": "ollama",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://ollama.com/library/nomic-embed-text",
+        "revision": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+      },
+      "files": [
+        {
+          "path": "models/llm/blobs/sha256-0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "bytes": 708,
+          "sha256": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "url": "https://registry.ollama.ai/v2/library/nomic-embed-text/manifests/sha256:0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+        },
+        {
+          "path": "models/llm/blobs/sha256-31df23ea7daa448f9ccdbbcecce6c14689c8552222b80defd3830707c0139d4f",
+          "bytes": 420,
+          "sha256": "31df23ea7daa448f9ccdbbcecce6c14689c8552222b80defd3830707c0139d4f",
+          "url": "https://registry.ollama.ai/v2/library/nomic-embed-text/blobs/sha256:31df23ea7daa448f9ccdbbcecce6c14689c8552222b80defd3830707c0139d4f"
+        },
+        {
+          "path": "models/llm/blobs/sha256-970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6",
+          "bytes": 274290656,
+          "sha256": "970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6",
+          "url": "https://registry.ollama.ai/v2/library/nomic-embed-text/blobs/sha256:970aa74c0a90ef7482477cf803618e776e173c007bf957f635f1015bfcfef0e6"
+        },
+        {
+          "path": "models/llm/blobs/sha256-c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "url": "https://registry.ollama.ai/v2/library/nomic-embed-text/blobs/sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "models/llm/blobs/sha256-ce4a164fc04605703b485251fe9f1a181688ba0eb6badb80cc6335c0de17ca0d",
+          "bytes": 17,
+          "sha256": "ce4a164fc04605703b485251fe9f1a181688ba0eb6badb80cc6335c0de17ca0d",
+          "url": "https://registry.ollama.ai/v2/library/nomic-embed-text/blobs/sha256:ce4a164fc04605703b485251fe9f1a181688ba0eb6badb80cc6335c0de17ca0d"
+        }
+      ],
+      "runtime_note": "Configure an official local Ollama executable before inference.",
+      "ollama": {
+        "name": "nomic-embed-text:latest",
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "manifest_path": "models/llm/blobs/sha256-0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+      }
+    },
+    {
+      "id": "laya-multilingual",
+      "name": "Laya multilingual",
+      "model_id": "laya-multilingual",
+      "runtime": "research-models",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://huggingface.co/convaiinnovations/laya",
+        "revision": "1720e3e3357cfe1e281542e223f8273b0890ca34"
+      },
+      "files": [
+        {
+          "path": "models/research/laya-multilingual/model.safetensors",
+          "bytes": 643835514,
+          "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+          "url": "https://huggingface.co/convaiinnovations/laya-multilingual/resolve/1720e3e3357cfe1e281542e223f8273b0890ca34/model.safetensors"
+        },
+        {
+          "path": "models/research/laya-multilingual/tokenizer/tokenizer.json",
+          "bytes": 34363188,
+          "sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+          "url": "https://huggingface.co/convaiinnovations/laya-multilingual/resolve/1720e3e3357cfe1e281542e223f8273b0890ca34/tokenizer/tokenizer.json"
+        },
+        {
+          "path": "models/research/laya-multilingual/config.json",
+          "bytes": 160,
+          "sha256": "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134",
+          "url": "https://huggingface.co/convaiinnovations/laya-multilingual/resolve/1720e3e3357cfe1e281542e223f8273b0890ca34/config.json"
+        },
+        {
+          "path": "models/research/laya-multilingual/encoder/config.json",
+          "bytes": 1938,
+          "sha256": "83f6916d13ef0f556ac461f28308dc2bffa7ebeadee8ec9e2db5812020ea5bb4",
+          "url": "https://huggingface.co/convaiinnovations/laya-multilingual/resolve/1720e3e3357cfe1e281542e223f8273b0890ca34/encoder/config.json"
+        },
+        {
+          "path": "models/research/laya-multilingual/rl_agent_config.json",
+          "bytes": 472,
+          "sha256": "25061739243b617ad88d1219ba6f8a9c86c5881ca28df024fa2d9b3b2fcc30c6",
+          "url": "https://huggingface.co/convaiinnovations/laya-multilingual/resolve/1720e3e3357cfe1e281542e223f8273b0890ca34/rl_agent_config.json"
+        },
+        {
+          "path": "models/research/laya-multilingual/tokenizer/tokenizer_config.json",
+          "bytes": 502,
+          "sha256": "424b69444bf7b5809dc2cd2e36d0bd71b8055124dd24274d6db3c655d38205e7",
+          "url": "https://huggingface.co/convaiinnovations/laya-multilingual/resolve/1720e3e3357cfe1e281542e223f8273b0890ca34/tokenizer/tokenizer_config.json"
+        }
+      ],
+      "runtime_note": "The pinned isolated CUDA research runtime is required separately."
+    },
+    {
+      "id": "laya-english",
+      "name": "Laya english",
+      "model_id": "laya-english",
+      "runtime": "research-models",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://huggingface.co/convaiinnovations/laya",
+        "revision": "7b928d828b7b0e022f929d9bd2e44165aa270148"
+      },
+      "files": [
+        {
+          "path": "models/research/laya-english/model.safetensors",
+          "bytes": 842609210,
+          "sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+          "url": "https://huggingface.co/convaiinnovations/laya/resolve/7b928d828b7b0e022f929d9bd2e44165aa270148/model.safetensors"
+        },
+        {
+          "path": "models/research/laya-english/config.json",
+          "bytes": 160,
+          "sha256": "7add7c041b53f7091e65908553af79ab3f077946e5f2312d510ae13b17c7c134",
+          "url": "https://huggingface.co/convaiinnovations/laya/resolve/7b928d828b7b0e022f929d9bd2e44165aa270148/config.json"
+        },
+        {
+          "path": "models/research/laya-english/rl_agent_config.json",
+          "bytes": 745,
+          "sha256": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd",
+          "url": "https://huggingface.co/convaiinnovations/laya/resolve/7b928d828b7b0e022f929d9bd2e44165aa270148/rl_agent_config.json"
+        },
+        {
+          "path": "models/research/laya-english/encoder/config.json",
+          "bytes": 2083,
+          "sha256": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+          "url": "https://huggingface.co/convaiinnovations/laya/resolve/7b928d828b7b0e022f929d9bd2e44165aa270148/encoder/config.json"
+        },
+        {
+          "path": "models/research/laya-english/tokenizer/tokenizer.json",
+          "bytes": 3583228,
+          "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+          "url": "https://huggingface.co/convaiinnovations/laya/resolve/7b928d828b7b0e022f929d9bd2e44165aa270148/tokenizer/tokenizer.json"
+        },
+        {
+          "path": "models/research/laya-english/tokenizer/tokenizer_config.json",
+          "bytes": 308,
+          "sha256": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12",
+          "url": "https://huggingface.co/convaiinnovations/laya/resolve/7b928d828b7b0e022f929d9bd2e44165aa270148/tokenizer/tokenizer_config.json"
+        }
+      ],
+      "runtime_note": "The pinned isolated CUDA research runtime is required separately."
+    },
+    {
+      "id": "ncm-xsum",
+      "name": "NCM XSum",
+      "model_id": "ncm-xsum",
+      "runtime": "research-models",
+      "license": "MIT",
+      "provenance": {
+        "url": "https://huggingface.co/hazyresearch/ncm-checkpoints",
+        "revision": "d342ce8aaea58830eef3b8ad473664673e41f692"
+      },
+      "files": [
+        {
+          "path": "models/research/ncm-xsum/generator.pt",
+          "bytes": 354355211,
+          "sha256": "f152f390253de886e46303654f01b9e7a2586e609ba3d6b5e86d5969903b1fd4",
+          "url": "https://huggingface.co/hazyresearch/ncm-checkpoints/resolve/d342ce8aaea58830eef3b8ad473664673e41f692/xsum/generator.pt"
+        },
+        {
+          "path": "models/research/ncm-xsum/tokenizer.pt",
+          "bytes": 299626079,
+          "sha256": "1f806ddaf8e023d1933e95efeabcaaf99f795576c0a05045f1a0f9389ab34fa7",
+          "url": "https://huggingface.co/hazyresearch/ncm-checkpoints/resolve/d342ce8aaea58830eef3b8ad473664673e41f692/xsum/tokenizer.pt"
+        },
+        {
+          "path": "models/research/ncm-xsum/config.yaml",
+          "bytes": 2345,
+          "sha256": "5dee6b7339645a22362f695fbadb27df6e5254db2d3be0bff8516138d95da493",
+          "url": "https://huggingface.co/hazyresearch/ncm-checkpoints/resolve/d342ce8aaea58830eef3b8ad473664673e41f692/xsum/config.yaml"
+        },
+        {
+          "path": "models/research/gpt2-tokenizer/config.json",
+          "bytes": 665,
+          "sha256": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4",
+          "url": "https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/config.json"
+        },
+        {
+          "path": "models/research/gpt2-tokenizer/merges.txt",
+          "bytes": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "url": "https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/merges.txt"
+        },
+        {
+          "path": "models/research/gpt2-tokenizer/tokenizer.json",
+          "bytes": 1355256,
+          "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+          "url": "https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/tokenizer.json"
+        },
+        {
+          "path": "models/research/gpt2-tokenizer/tokenizer_config.json",
+          "bytes": 26,
+          "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f",
+          "url": "https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/tokenizer_config.json"
+        },
+        {
+          "path": "models/research/gpt2-tokenizer/vocab.json",
+          "bytes": 1042301,
+          "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783",
+          "url": "https://huggingface.co/openai-community/gpt2/resolve/607a30d783dfa663caf39e06633721c8d4cfcd7e/vocab.json"
+        }
+      ],
+      "runtime_note": "The pinned isolated CUDA research runtime is required separately."
+    },
+    {
+      "id": "qwen35-summary",
+      "name": "Qwen 3.5 summary (autoregressive)",
+      "model_id": "qwen35-summary",
+      "runtime": "ollama",
+      "license": "Apache-2.0",
+      "provenance": {
+        "url": "https://ollama.com/library/qwen3.5",
+        "revision": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "files": [
+        {
+          "path": "models/llm/blobs/sha256-d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "bytes": 1088,
+          "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/manifests/sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+        },
+        {
+          "path": "models/llm/blobs/sha256-788a4d94bc3f431ac0cd067005be4b838a09330427962952420b05d10ecf84db",
+          "bytes": 177,
+          "sha256": "788a4d94bc3f431ac0cd067005be4b838a09330427962952420b05d10ecf84db",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:788a4d94bc3f431ac0cd067005be4b838a09330427962952420b05d10ecf84db"
+        },
+        {
+          "path": "models/llm/blobs/sha256-e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60",
+          "bytes": 675569120,
+          "sha256": "e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:e56a899b1540860385465756dd308c84417410b94dbc1c380adffd20a921ca60"
+        },
+        {
+          "path": "models/llm/blobs/sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+          "bytes": 2648593216,
+          "sha256": "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50"
+        },
+        {
+          "path": "models/llm/blobs/sha256-b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "bytes": 13,
+          "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+        },
+        {
+          "path": "models/llm/blobs/sha256-50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "bytes": 11343,
+          "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32"
+        },
+        {
+          "path": "models/llm/blobs/sha256-9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "bytes": 65,
+          "sha256": "9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff",
+          "url": "https://registry.ollama.ai/v2/library/qwen3.5/blobs/sha256:9371364b27a52acac9d87f88bd93c9db1174d8d6ec57f6888925cdc1788871ff"
+        }
+      ],
+      "runtime_note": "Configure an official local Ollama executable before inference.",
+      "ollama": {
+        "name": "qwen3.5:4b",
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "manifest_path": "models/llm/blobs/sha256-d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      }
+    }
+  ]
+}

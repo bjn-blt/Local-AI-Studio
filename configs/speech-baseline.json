@@ -1,0 +1,7 @@
+{
+  "tts": {"model": "Kokoro-82M v1.0 ONNX", "release": "model-files-v1.1", "voice": "af_heart", "language": "en-us", "provider": "CPUExecutionProvider", "intra_op_threads": 4, "inter_op_threads": 1, "cpu_memory_arena": false, "sample_rate": 24000, "max_characters": 1500},
+  "asr": {"gpu_model": "turbo", "gpu_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf", "gpu_compute_type": "int8_float16", "cpu_model": "small", "small_revision": "536b0662742c02347bc0e980a01041f333bce120", "cpu_requested_type": "int8", "cpu_observed_type": "int8_float32", "translation_model": "small", "beam_size": 5, "cpu_threads": 4, "num_workers": 1, "vad_filter": true, "condition_on_previous_text": false, "word_timestamps": true, "max_file_seconds": 120},
+  "guard": {"minimum_preflight_free_gib": 2, "interrupt_below_free_gib": 1, "consecutive_low_samples": 3, "worker_timeout_seconds": 600, "mutex": "Local\\C_AI_GPU_JOB"},
+  "endpoint": "http://127.0.0.1:8001",
+  "quality_limits": ["Three real clips per language only; not corpus scores", "Kazakh turbo sample WER 24.56%; human correction needed", "Russian/Kazakh TTS not established", "Turbo is not trained for translation", "No listening/naturalness rating or voice cloning"]
+}

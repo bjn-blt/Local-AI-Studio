@@ -1,0 +1,59 @@
+{
+  "approval_status": "User explicitly approved video models/license terms and music models/Apache-2.0 licenses in chat on 2026-10-20",
+  "music": {
+    "files": [
+      {
+        "repo": "Comfy-Org/ace_step_1.5_ComfyUI_files",
+        "revision": "6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc",
+        "file": "split_files/diffusion_models/acestep_v1.5_turbo.safetensors",
+        "bytes": 4787825604,
+        "sha256": "3f6e0797fad420a39bd33979eb6e840e30989e34a3794e843d23b60ec6e422d7",
+        "target": "models/music/diffusion_models/acestep_v1.5_turbo.safetensors"
+      },
+      {
+        "repo": "Comfy-Org/ace_step_1.5_ComfyUI_files",
+        "revision": "6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc",
+        "file": "split_files/text_encoders/qwen_0.6b_ace15.safetensors",
+        "bytes": 1191588248,
+        "sha256": "fd4590c82153b8ddb67e15a2e7aaa8afa8b83a858c8a9b82a4831063156aa7a7",
+        "target": "models/music/text_encoders/qwen_0.6b_ace15.safetensors"
+      },
+      {
+        "repo": "Comfy-Org/ace_step_1.5_ComfyUI_files",
+        "revision": "6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc",
+        "file": "split_files/vae/ace_1.5_vae.safetensors",
+        "bytes": 337431732,
+        "sha256": "6de92e3a862acd287e08b024ac90f0783a8635451b728721a33ff03565bcb2bb",
+        "target": "models/music/vae/ace_1.5_vae.safetensors"
+      }
+    ],
+    "total_bytes": 6316845584,
+    "license": "Apache-2.0",
+    "preset": "10-second instrumental, batch 1, planner disabled; no existing audio inputs"
+  },
+  "video": {
+    "files": [
+      {
+        "repo": "Lightricks/LTX-Video",
+        "revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+        "file": "ltxv-2b-0.9.8-distilled-fp8.safetensors",
+        "bytes": 4461695684,
+        "sha256": "d6d8fa8ed3a98346787c2503ac80fb5d7cebcf80e356b79a2ba361fbadf97e15",
+        "target": "models/video/checkpoints/ltxv-2b-0.9.8-distilled-fp8.safetensors"
+      },
+      {
+        "repo": "comfyanonymous/flux_text_encoders",
+        "revision": "6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5",
+        "file": "t5xxl_fp8_e4m3fn.safetensors",
+        "bytes": 4893934904,
+        "sha256": "7d330da4816157540d6bb7838bf63a0f02f573fc48ca4d8de34bb0cbfd514f09",
+        "target": "models/video/text_encoders/t5xxl_fp8_e4m3fn.safetensors"
+      }
+    ],
+    "total_bytes": 9355630588,
+    "license": "LTXV Open Weights 0.X + Apache-2.0 T5 encoder",
+    "license_url": "https://huggingface.co/Lightricks/LTX-Video/blob/8984fa25007f376c1a299016d0957a37a2f797bb/LTX-Video-Open-Weights-License-0.X.txt",
+    "preset": "17-frame low-resolution T2V/I2V smoke, batch 1; genuine motion/MP4 validation needed"
+  },
+  "combined_bytes": 15672476172
+}

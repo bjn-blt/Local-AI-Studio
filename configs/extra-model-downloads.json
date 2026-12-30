@@ -1,0 +1,33 @@
+{
+  "approval": "User explicitly approved planner and standing routine model downloads/license acceptance on 2026-10-20; see AGENTS.md",
+  "combined_bytes": 7598169287,
+  "files": [
+    {
+      "repo": "Comfy-Org/ace_step_1.5_ComfyUI_files",
+      "revision": "6707deb277e9e0907fd9c14ce6b6f1d695c6a3fc",
+      "file": "split_files/text_encoders/qwen_1.7b_ace15.safetensors",
+      "bytes": 3708523360,
+      "sha256": "ed63e9247d1f55f3ace04fa11e95b085fc82d459c82c5626f0b2e37b91ebd710",
+      "license": "Apache-2.0",
+      "kind": "music-planner",
+      "target": "models/music/text_encoders/qwen_1.7b_ace15.safetensors"
+    },
+    {
+      "kind": "3d",
+      "repo": "tencent/Hunyuan3D-2mini",
+      "revision": "f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6",
+      "file": "hunyuan3d-dit-v2-mini-turbo/model.fp16.safetensors",
+      "bytes": 3822584202,
+      "sha256": "bdbcef30dd0149a281e17d5b5b1fdad1122c904e098a42f3100e04e03c247bc4",
+      "license": "Tencent Hunyuan Community",
+      "target": "models/3d/checkpoints/hunyuan3d-mini-turbo-fp16.safetensors"
+    },
+    {
+      "kind": "upscaler",
+      "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+      "bytes": 67061725,
+      "license": "BSD-3-Clause",
+      "target": "models/image/upscale_models/RealESRGAN_x2plus.pth"
+    }
+  ]
+}

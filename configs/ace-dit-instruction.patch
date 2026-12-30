@@ -1,0 +1,13 @@
+--- a/comfy/text_encoders/ace15.py
++++ b/comfy/text_encoders/ace15.py
+@@ -260,7 +260,9 @@
+ 
+         lm_template = "<|im_start|>system\n# Instruction\nGenerate audio semantic tokens based on the given conditions:\n\n<|im_end|>\n<|im_start|>user\n# Caption\n{}\n\n# Lyric\n{}\n<|im_end|>\n<|im_start|>assistant\n{}\n\n<|im_end|>\n"
+         lyrics_template = "# Languages\n{}\n\n# Lyric\n{}<|endoftext|><|endoftext|>"
+-        qwen3_06b_template = "# Instruction\nGenerate audio semantic tokens based on the given conditions:\n\n# Caption\n{}\n\n# Metas\n{}\n<|endoftext|>\n<|endoftext|>"
++        # C:\AI: match official text2music task when no LM audio codes are generated.
++        instruction = "Generate audio semantic tokens based on the given conditions:" if generate_audio_codes else "Fill the audio semantic mask based on the given conditions:"
++        qwen3_06b_template = "# Instruction\n" + instruction + "\n\n# Caption\n{}\n\n# Metas\n{}\n<|endoftext|>\n<|endoftext|>"
+ 
+         llm_prompts = {
+             "lm_prompt": lm_template.format(text, lyrics.strip(), cot_text),

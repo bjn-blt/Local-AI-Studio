@@ -1,0 +1,5 @@
+# ComfyUI v0.42.1 / 63be2f9b82ad0dac88a7ceaa28a9cf3154125a18
+-r comfyui-upstream-requirements.txt
+# Preserve the CUDA/Python combination already validated on this machine.
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128

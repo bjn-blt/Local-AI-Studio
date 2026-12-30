@@ -1,0 +1,36 @@
+--- a/comfy/sd.py
++++ b/comfy/sd.py
+@@ -2013,8 +2013,13 @@
+             clip_target.clip = comfy.text_encoders.minimax.te(**llama_detect(clip_data))
+             clip_target.tokenizer = comfy.text_encoders.minimax.MiniMaxH3Tokenizer
+         elif te_model == TEModel.QWEN3_06B:
+-            clip_target.clip = comfy.text_encoders.anima.te(**llama_detect(clip_data))
+-            clip_target.tokenizer = comfy.text_encoders.anima.AnimaTokenizer
++            # C:\AI patch: ACE 1.5 supports the 0.6B encoder with planner disabled.
++            if clip_type == CLIPType.ACE:
++                clip_target.clip = comfy.text_encoders.ace15.te(lm_model=None, **llama_detect(clip_data))
++                clip_target.tokenizer = comfy.text_encoders.ace15.ACE15Tokenizer
++            else:
++                clip_target.clip = comfy.text_encoders.anima.te(**llama_detect(clip_data))
++                clip_target.tokenizer = comfy.text_encoders.anima.AnimaTokenizer
+         elif te_model == TEModel.MINISTRAL_3_3B:
+             clip_target.clip = comfy.text_encoders.ernie.te(**llama_detect(clip_data))
+             clip_target.tokenizer = comfy.text_encoders.ernie.ErnieTokenizer
+--- a/comfy/text_encoders/ace15.py
++++ b/comfy/text_encoders/ace15.py
+@@ -357,13 +357,13 @@
+ 
+     def set_clip_options(self, options):
+         self.qwen3_06b.set_clip_options(options)
+-        lm_model = getattr(self, self.lm_model, None)
++        lm_model = getattr(self, self.lm_model, None) if self.lm_model is not None else None
+         if lm_model is not None:
+             lm_model.set_clip_options(options)
+ 
+     def reset_clip_options(self):
+         self.qwen3_06b.reset_clip_options()
+-        lm_model = getattr(self, self.lm_model, None)
++        lm_model = getattr(self, self.lm_model, None) if self.lm_model is not None else None
+         if lm_model is not None:
+             lm_model.reset_clip_options()
+ 

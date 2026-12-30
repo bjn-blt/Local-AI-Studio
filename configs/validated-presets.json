@@ -1,0 +1,210 @@
+{
+  "status": "Working conservative presets with explicit quality limits; no invented ranking",
+  "common": {
+    "batch_size": 1,
+    "parallel_gpu_jobs": 1,
+    "minimum_preflight_ram_gib": 2,
+    "minimum_free_disk_gib": 75,
+    "listener": "127.0.0.1",
+    "gpu_policy": "CUDA first; reject CPU-only model placement by default. Queue waits for the RAM preflight threshold. Necessary offload/CPU utility work remains."
+  },
+  "text": {
+    "fast_balanced": "configs/llm-baseline.json",
+    "long_input": "configs/llm-long-context.json",
+    "quality": "No distinct reasoning-quality preset validated; thinking remains off",
+    "evidence": "reports/context-validation.md"
+  },
+  "images": {
+    "fast": {
+      "width": 768,
+      "height": 768
+    },
+    "balanced": {
+      "width": 1024,
+      "height": 1024
+    },
+    "highest_tested": {
+      "width": 1024,
+      "height": 1024
+    },
+    "shared": {
+      "steps": 4,
+      "cfg": 1,
+      "sampler": "euler",
+      "scheduler": "sgm_uniform",
+      "vae_precision": "fp32",
+      "vae_tile_size": 512,
+      "vae_overlap": 64
+    },
+    "limits": "Highest tested equals balanced. More steps are not a validated quality improvement for this distilled checkpoint. Exact typography/count/color edits unreliable."
+  },
+  "video": {
+    "fast": {
+      "width": 384,
+      "height": 256,
+      "frames": 17
+    },
+    "balanced": {
+      "width": 512,
+      "height": 320,
+      "frames": 49
+    },
+    "highest_tested": {
+      "width": 512,
+      "height": 320,
+      "frames": 49
+    },
+    "shared": {
+      "fps": 24,
+      "cfg": 1,
+      "sampler": "euler",
+      "vae_precision": "bf16",
+      "steps": 8,
+      "vae_tile_size": 256,
+      "vae_overlap": 64
+    },
+    "limits": "One successful run per case; highest tested is not a proven maximum. BF16 VAE and post-job idle server recycling used."
+  },
+  "asr": {
+    "fast": "Whisper small CUDA int8_float16; CPU fallback requested int8, actual int8_float32",
+    "balanced_quality": "Whisper turbo CUDA int8_float16",
+    "limits": "Small Kazakh translation failed. Two-stage turbo-ASR->Qwen translation also changed entities and requires review. New20dBsynthetic-noise sample retained meaning, strict lexical WER15% due number formatting."
+  },
+  "tts": {
+    "validated": {
+      "model": "Kokoro82M ONNX FP32",
+      "device": "cuda",
+      "onnxruntime_gpu": "1.23.2",
+      "threads": 4,
+      "speed": 1,
+      "voices": [
+        "af_heart"
+      ],
+      "evidence": "reports/gpu-first-validation.md",
+      "limits": "CUDA af_heart English actual-output/profile validation; no equal-output CPU speed comparison. Original CPU voice baselines retained below."
+    },
+    "limits": "English only. Numbers/name passage ASR changed Elena to Alina. No subjective naturalness score; full WAV response, no streaming first chunk.",
+    "fast": {
+      "speed": 1.15,
+      "voice": "af_heart",
+      "lang": "en-us",
+      "device": "cpu",
+      "threads": 4,
+      "evidence": "One same-passage comparison: 9.259s audio/4.718s synthesis vs speed1:9.911s/5.444s. Different duration, not an equal-output throughput benchmark."
+    },
+    "cpu_reference": {
+      "model": "Kokoro82M ONNX FP32",
+      "device": "cpu",
+      "threads": 4,
+      "speed": 1,
+      "voices": [
+        "af_heart",
+        "bf_emma"
+      ]
+    }
+  },
+  "embeddings": {
+    "validated": {
+      "model": "qwen3-embedding:0.6b",
+      "quantization": "Q8_0",
+      "dimensions": 1024,
+      "num_ctx": 512,
+      "num_batch": 128
+    },
+    "limits": "Single validated preset; tiny corpus, 8/9 retrieval."
+  },
+  "music": {
+    "validated": {
+      "planner_enabled": true,
+      "seconds": 10,
+      "seed": 42,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "shift": 3,
+      "text_encoder_precision": "bf16",
+      "vae_precision": "bf16"
+    },
+    "status": "Three non-silent planner-enabled outputs; musicality/style not rated, sparse/quiet tail and rare clipping. Planner-off remains failed; no quality ranking."
+  },
+  "3d": {
+    "experimental_geometry": {
+      "model": "Hunyuan3D2miniTurboFP16",
+      "latent_tokens": 3072,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "guidance": 6,
+      "octree": 128,
+      "num_chunks": 4000,
+      "vae_precision": "bf16",
+      "converter_variants": [
+        "surface net",
+        "basic"
+      ]
+    },
+    "production_usable_preset": null,
+    "status": "Original rough generation retained. Optional CPU cleanup improves walls and topology; still rough, not a print-ready production preset.",
+    "optional_cleanup": {
+      "method": "CPU voxel ray parity, one-cell thickening/closing, largest component, fill, Gaussian0.8, marching tetrahedra",
+      "evidence": "benchmarks/results/studio-completion.json",
+      "scope": "Actual coherent rough mug, 0 boundary/nonmanifold/zero-area edges/faces;25 tiny-area faces. Not texture/printability certified."
+    }
+  },
+  "learned_upscaling": {
+    "validated": {
+      "model": "RealESRGAN_x2plus",
+      "scale": 2,
+      "input_tested": [
+        512,
+        512
+      ],
+      "output_tested": [
+        1024,
+        1024
+      ]
+    },
+    "status": "Three passed identical-hash outputs; artificial PSNR below bicubic, no universal quality improvement"
+  },
+  "studio": {
+    "fast": {
+      "image": [
+        768,
+        512
+      ],
+      "video": [
+        384,
+        256,
+        17
+      ]
+    },
+    "balanced": {
+      "image": [
+        1024,
+        576
+      ],
+      "video": [
+        512,
+        320,
+        49
+      ]
+    },
+    "quality": "Alias balanced; no proven additional quality tier",
+    "exports": [
+      [
+        640,
+        360
+      ],
+      [
+        360,
+        640
+      ]
+    ],
+    "scene_limit": 4,
+    "tts_speed": 1,
+    "music_seconds": 10,
+    "queue_workers": 1
+  }
+}

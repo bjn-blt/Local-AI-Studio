@@ -1,0 +1,3 @@
+Netron 9.3.2 by Lutz Roeder, MIT.
+Local AI Studio modifies browser.js, index.js and onnx.js: local URL mount; anchor navigation allowed only for in-page fragments; exact javascript:void(0) action anchors retain their bound callbacks while URL evaluation is prevented; no external URLs, local-file opening, cookies, updates, telemetry or non-protobuf/pickle ONNX fallbacks. No inference/conversion or Python server.
+Original pinned wheel retained under downloads; see reports/netron-viewer-install.json for hashes.

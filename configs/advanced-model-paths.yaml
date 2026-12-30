@@ -1,0 +1,12 @@
+local_video:
+  base_path: C:/AI/models/video
+  checkpoints: checkpoints
+  text_encoders: text_encoders
+local_music:
+  base_path: C:/AI/models/music
+  diffusion_models: diffusion_models
+  text_encoders: text_encoders
+  vae: vae
+local_3d:
+  base_path: C:/AI/models/3d
+  checkpoints: checkpoints

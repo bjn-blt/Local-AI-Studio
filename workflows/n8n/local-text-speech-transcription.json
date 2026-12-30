@@ -1,0 +1,847 @@
+{
+  "name": "Local AI Studio - queued text, speech and transcript",
+  "active": false,
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "notes",
+      "name": "Connection and license notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -380
+      ],
+      "parameters": {
+        "content": "User-owned n8n connector, not an embedded/redistributed n8n editor. Set kind/input using GET /models or /model-catalog. model_id and supported tuning belong in input. Blank input is intentional. Windows native n8n on this PC can use Studio loopback. Remote/Cloud/Docker loopback points to a different computer/container: no public tunnel/listener is created. Stopping this workflow does not cancel an accepted Studio task; explicitly POST /jobs/{id}/cancel with {}. Review outputs before publishing. This template is inactive and contains no credentials. This three-stage example queues text, then speech, then transcription. Fill the prompt in Text: Studio settings before running. Keep the generated text within the 1200-character speech limit. Every stage waits for its own Studio job; no direct model endpoint bypasses the queue. Generated audio is passed from the registered Studio result, with no fixed input folder.",
+        "height": 340,
+        "width": 960
+      }
+    },
+    {
+      "id": "text-settings",
+      "name": "Text: Studio settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "studio_url",
+              "name": "studio_url",
+              "type": "string",
+              "value": "http://127.0.0.1:8002"
+            },
+            {
+              "id": "kind",
+              "name": "kind",
+              "type": "string",
+              "value": "text"
+            },
+            {
+              "id": "input",
+              "name": "input",
+              "type": "object",
+              "value": "{\"prompt\": \"\", \"context\": 2048, \"max_tokens\": 128}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "text-submit",
+      "name": "Text: Queue Studio task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Text: Studio settings').first().json.studio_url + '/jobs' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { kind: $json.kind, input: $json.input } }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "text-wait",
+      "name": "Text: Wait briefly",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "text-poll",
+      "name": "Text: Read Studio status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "url": "={{ $('Text: Studio settings').first().json.studio_url + '/jobs/' + $('Text: Queue Studio task').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "text-done",
+      "name": "Text: Completed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "completed",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "text-terminal",
+      "name": "Text: Stopped or failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "terminal",
+              "leftValue": "={{ ['failed','cancelled','interrupted'].includes($json.status) ? 'yes' : 'no' }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "text-error",
+      "name": "Text: Report task failure",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        160
+      ],
+      "parameters": {
+        "errorMessage": "={{ 'Studio task ' + $json.id + ': ' + $json.status + ' - ' + ($json.error || 'Read its queue log') }}"
+      }
+    },
+    {
+      "id": "text-result",
+      "name": "Text: Read Studio result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        -140
+      ],
+      "parameters": {
+        "url": "={{ $('Text: Studio settings').first().json.studio_url + '/jobs/' + $('Text: Queue Studio task').first().json.id + '/result' }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "speech-settings",
+      "name": "Speech: Studio settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        700
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "studio_url",
+              "name": "studio_url",
+              "type": "string",
+              "value": "http://127.0.0.1:8002"
+            },
+            {
+              "id": "kind",
+              "name": "kind",
+              "type": "string",
+              "value": "tts"
+            },
+            {
+              "id": "input",
+              "name": "input",
+              "type": "object",
+              "value": "={{ { text: $('Text: Read Studio result').first().json.result.text, voice: 'af_heart', lang: 'en-us', speed: 1, device: 'cuda' } }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "speech-submit",
+      "name": "Speech: Queue Studio task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        700
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Speech: Studio settings').first().json.studio_url + '/jobs' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { kind: $json.kind, input: $json.input } }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "speech-wait",
+      "name": "Speech: Wait briefly",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        700
+      ],
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "speech-poll",
+      "name": "Speech: Read Studio status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        700
+      ],
+      "parameters": {
+        "url": "={{ $('Speech: Studio settings').first().json.studio_url + '/jobs/' + $('Speech: Queue Studio task').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "speech-done",
+      "name": "Speech: Completed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        700
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "completed",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "speech-terminal",
+      "name": "Speech: Stopped or failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        860
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "terminal",
+              "leftValue": "={{ ['failed','cancelled','interrupted'].includes($json.status) ? 'yes' : 'no' }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "speech-error",
+      "name": "Speech: Report task failure",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        860
+      ],
+      "parameters": {
+        "errorMessage": "={{ 'Studio task ' + $json.id + ': ' + $json.status + ' - ' + ($json.error || 'Read its queue log') }}"
+      }
+    },
+    {
+      "id": "speech-result",
+      "name": "Speech: Read Studio result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        560
+      ],
+      "parameters": {
+        "url": "={{ $('Speech: Studio settings').first().json.studio_url + '/jobs/' + $('Speech: Queue Studio task').first().json.id + '/result' }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "transcript-settings",
+      "name": "Transcript: Studio settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        1400
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "studio_url",
+              "name": "studio_url",
+              "type": "string",
+              "value": "http://127.0.0.1:8002"
+            },
+            {
+              "id": "kind",
+              "name": "kind",
+              "type": "string",
+              "value": "asr"
+            },
+            {
+              "id": "input",
+              "name": "input",
+              "type": "object",
+              "value": "={{ { input: $('Speech: Read Studio result').first().json.result.result.output, model: 'turbo', language: 'en', device: 'cuda', task: 'transcribe' } }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "transcript-submit",
+      "name": "Transcript: Queue Studio task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        1400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Transcript: Studio settings').first().json.studio_url + '/jobs' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { kind: $json.kind, input: $json.input } }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "transcript-wait",
+      "name": "Transcript: Wait briefly",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        1400
+      ],
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "transcript-poll",
+      "name": "Transcript: Read Studio status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        1400
+      ],
+      "parameters": {
+        "url": "={{ $('Transcript: Studio settings').first().json.studio_url + '/jobs/' + $('Transcript: Queue Studio task').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "transcript-done",
+      "name": "Transcript: Completed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        1400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "completed",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "transcript-terminal",
+      "name": "Transcript: Stopped or failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        1560
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "terminal",
+              "leftValue": "={{ ['failed','cancelled','interrupted'].includes($json.status) ? 'yes' : 'no' }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "transcript-error",
+      "name": "Transcript: Report task failure",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        1560
+      ],
+      "parameters": {
+        "errorMessage": "={{ 'Studio task ' + $json.id + ': ' + $json.status + ' - ' + ($json.error || 'Read its queue log') }}"
+      }
+    },
+    {
+      "id": "transcript-result",
+      "name": "Transcript: Read Studio result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        1260
+      ],
+      "parameters": {
+        "url": "={{ $('Transcript: Studio settings').first().json.studio_url + '/jobs/' + $('Transcript: Queue Studio task').first().json.id + '/result' }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Text: Studio settings": {
+      "main": [
+        [
+          {
+            "node": "Text: Queue Studio task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text: Queue Studio task": {
+      "main": [
+        [
+          {
+            "node": "Text: Wait briefly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text: Wait briefly": {
+      "main": [
+        [
+          {
+            "node": "Text: Read Studio status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text: Read Studio status": {
+      "main": [
+        [
+          {
+            "node": "Text: Completed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text: Completed?": {
+      "main": [
+        [
+          {
+            "node": "Text: Read Studio result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text: Stopped or failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text: Stopped or failed?": {
+      "main": [
+        [
+          {
+            "node": "Text: Report task failure",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text: Wait briefly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Text: Studio settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Speech: Studio settings": {
+      "main": [
+        [
+          {
+            "node": "Speech: Queue Studio task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Speech: Queue Studio task": {
+      "main": [
+        [
+          {
+            "node": "Speech: Wait briefly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Speech: Wait briefly": {
+      "main": [
+        [
+          {
+            "node": "Speech: Read Studio status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Speech: Read Studio status": {
+      "main": [
+        [
+          {
+            "node": "Speech: Completed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Speech: Completed?": {
+      "main": [
+        [
+          {
+            "node": "Speech: Read Studio result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Speech: Stopped or failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Speech: Stopped or failed?": {
+      "main": [
+        [
+          {
+            "node": "Speech: Report task failure",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Speech: Wait briefly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text: Read Studio result": {
+      "main": [
+        [
+          {
+            "node": "Speech: Studio settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript: Studio settings": {
+      "main": [
+        [
+          {
+            "node": "Transcript: Queue Studio task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript: Queue Studio task": {
+      "main": [
+        [
+          {
+            "node": "Transcript: Wait briefly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript: Wait briefly": {
+      "main": [
+        [
+          {
+            "node": "Transcript: Read Studio status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript: Read Studio status": {
+      "main": [
+        [
+          {
+            "node": "Transcript: Completed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript: Completed?": {
+      "main": [
+        [
+          {
+            "node": "Transcript: Read Studio result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Transcript: Stopped or failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript: Stopped or failed?": {
+      "main": [
+        [
+          {
+            "node": "Transcript: Report task failure",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Transcript: Wait briefly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Speech: Read Studio result": {
+      "main": [
+        [
+          {
+            "node": "Transcript: Studio settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 3900
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local AI Studio</title>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" sizes="any">
+  <link rel="stylesheet" href="/style.css?v=native-preview-1">
+  <link rel="stylesheet" href="/model-explorer.css?v=native-preview-1">
+  <link rel="stylesheet" href="/n8n-panel.css?v=native-preview-1">
+  <link rel="stylesheet" href="/native-setup.css?v=native-preview-1">
+</head>
+<body>
+  <header>
+    <span class="mark">AI</span>
+    <div><h1>Local AI Studio</h1><p>Your models. Your laptop. One queue.</p></div>
+    <span id="health" class="badge">Connecting</span>
+  </header>
+  <main>
+    <section class="metrics" id="resources" aria-label="System resources"></section>
+    <div class="memory-consumers" aria-label="Largest RAM users">
+      <div class="memory-group">
+      <span class="memory-caption" title="Updates every 10–15 seconds. Grouped working sets may include shared pages.">Top RAM users <span>· estimated</span></span>
+      <ul id="memory-processes" class="memory-processes"><li class="memory-unavailable">Loading…</li></ul>
+      </div>
+      <ul id="runtime-context" class="runtime-context" aria-label="System context"></ul>
+    </div>
+    <p id="connection-message" class="hint" role="status"></p>
+    <div class="layout">
+      <section class="panel create-panel">
+        <h2>Create something</h2>
+        <label>Task
+          <select id="kind">
+            <option value="pipeline">Complete video</option>
+            <option value="text">Text / image understanding</option>
+            <option value="image">Image</option>
+            <option value="decision">Structured decision (Laya)</option>
+            <option value="ncm">Short summary (NCM)</option>
+            <option value="video">Animate an image / video</option>
+            <option value="tts">Speech</option>
+            <option value="asr">Transcribe audio</option>
+            <option value="music">Music</option>
+            <option value="3d">3D object</option>
+            <option value="upscale">Upscale image</option>
+            <option value="mesh_cleanup">Clean a voxel mesh</option>
+            <option value="search">Semantic search</option>
+            <option value="recolor">Recolor a masked area</option>
+          </select>
+        </label>
+        <form id="job-form">
+          <div id="model-controls" class="model-controls"></div>
+          <div id="fields"></div>
+          <div class="storage-control" id="storage-control">
+            <span class="field-label">Save location</span>
+            <button type="button" class="secondary" id="choose-storage" disabled>Choose save folder…</button>
+            <button type="button" class="secondary" id="reset-storage" hidden>Use default folder</button>
+            <p id="storage-location" class="hint">Default: C:\AI\outputs. Choosing another folder is optional.</p>
+          </div>
+          <p id="task-estimate" class="hint" aria-live="polite"></p>
+          <button type="submit" id="submit" disabled>Add to queue</button>
+          <p id="message" role="status"></p>
+        </form>
+      </section>
+      <section class="panel jobs">
+        <div class="section-top queue-heading">
+          <div><h2>Task queue</h2><p id="queue-count" class="queue-count" aria-live="polite">Today’s tasks</p></div>
+          <div class="queue-actions">
+            <button type="button" class="secondary" id="collapse-jobs">Collapse all</button>
+            <button type="button" class="secondary" id="refresh">Refresh</button>
+          </div>
+        </div>
+        <div class="queue-toolbar">
+          <label class="queue-search"><span class="sr-only">Search shown tasks</span><input id="queue-search" type="search" placeholder="Search shown tasks…" autocomplete="off"></label>
+          <label class="queue-filter"><span class="sr-only">Filter task status</span><select id="queue-filter">
+            <option value="all">All tasks</option>
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+            <option value="failed">Failed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="interrupted">Interrupted</option>
+          </select></label>
+        </div>
+        <div id="jobs" class="queue-list" tabindex="0" aria-label="Recent task history"></div>
+        <div class="queue-footer"><span id="queue-visible">0 shown</span><span id="queue-pages" hidden><button type="button" class="secondary" id="queue-previous">Previous</button><button type="button" class="secondary" id="queue-next">Next</button></span><span id="queue-playing" hidden>Playing items stay visible.</span></div>
+      </section>
+    </div>
+    <details class="panel engine-panel">
+      <summary>Available engines</summary>
+      <dl id="models" class="engine-groups" aria-label="Model availability by task"></dl>
+    </details>
+    <details id="platform-controls" class="panel platform-panel">
+      <summary>Models and Automations</summary>
+      <div class="platform-groups">
+        <section class="platform-group" aria-labelledby="platform-models-heading">
+          <h3 id="platform-models-heading">Models</h3>
+          <p class="hint">Manage your models and explore their architecture.</p>
+          <div class="platform-actions">
+            <button type="button" class="secondary" id="open-model-library">Manage models</button>
+            <button type="button" class="secondary" id="open-model-learning">Explore models</button>
+            <button type="button" class="secondary" id="open-model-import">Load your own model</button>
+          </div>
+        </section>
+        <details id="platform-automations" class="platform-group" aria-labelledby="platform-automations-heading">
+          <summary id="platform-automations-heading">Automations</summary>
+          <p class="hint">Connect Studio tasks to workflows with n8n.</p>
+          <div id="n8n-controls" class="automation-controls n8n-wizard">
+            <div class="n8n-heading"><p>Connect your local models to a workflow: queue a task, wait for it, then use its result in the next step.</p><button type="button" class="secondary" id="n8n-refresh">Refresh status</button></div>
+            <section class="n8n-step" aria-labelledby="n8n-connection-heading">
+              <h3 id="n8n-connection-heading"><span class="n8n-step-number">1</span>Choose an instance</h3>
+              <div class="n8n-modes" role="group" aria-label="n8n instance">
+                <button type="button" class="secondary" data-n8n-mode="owned" aria-pressed="true"><strong>Studio instance</strong><span>Separate local profile</span></button>
+                <button type="button" class="secondary" data-n8n-mode="external" aria-pressed="false"><strong>Your existing n8n</strong><span>Connect an instance you manage</span></button>
+              </div>
+              <div id="n8n-owned-panel" class="n8n-connection">
+                <div class="n8n-state-line"><span id="n8n-owned-state" class="n8n-badge" role="status">Not checked</span><span id="n8n-owned-version" class="hint"></span></div>
+                <p class="hint">This instance has its own workflows and account. It uses the installed n8n runtime and stays separate from your existing instance.</p>
+                <p id="n8n-owned-detail" class="hint">Open this section to check whether the local instance is ready.</p>
+                <div class="platform-actions">
+                  <a id="n8n-owned-link" class="n8n-editor-link" target="_blank" rel="noopener noreferrer" hidden>Open n8n editor</a>
+                  <button type="button" class="secondary" id="n8n-start" disabled>Start instance</button>
+                  <button type="button" class="secondary" id="n8n-stop" disabled>Stop instance</button>
+                </div>
+                <p class="hint">Local address: <code>127.0.0.1:5680</code>. On first use, create your account in the n8n editor. Stop becomes available when no workflows are running.</p>
+              </div>
+              <div id="n8n-external-panel" class="n8n-connection" hidden>
+                <label>n8n address<input id="n8n-url" type="url" value="http://127.0.0.1:5678" maxlength="2048" spellcheck="false" autocomplete="off" aria-describedby="n8n-url-help"></label>
+                <p id="n8n-url-help" class="hint">For native n8n on this PC, use its localhost address. Studio does not start, stop or change this instance.</p>
+                <div class="platform-actions"><button type="button" class="secondary" id="n8n-check">Check connection</button><a id="n8n-external-link" target="_blank" rel="noopener noreferrer" hidden>Open n8n editor</a><span id="n8n-external-state" class="n8n-badge" role="status">Not checked</span></div>
+                <p id="n8n-external-detail" class="hint">Check reachability without an API key. This does not test whether n8n can reach the Studio.</p>
+                <details class="n8n-help"><summary>Cloud, Docker or another computer</summary><p class="hint">Inside another computer or container, 127.0.0.1 points there. A successful connection check does not make this PC's models reachable. Remote model access needs a separately configured, authenticated network connection; Studio creates no tunnel or public listener.</p><label class="checkbox-label"><input id="n8n-remote" type="checkbox"><span>Allow connection to an HTTPS n8n address outside this PC</span></label></details>
+              </div>
+            </section>
+            <section class="n8n-step" aria-labelledby="n8n-workflow-heading">
+              <h3 id="n8n-workflow-heading"><span class="n8n-step-number">2</span>Prepare a workflow</h3>
+              <label>Workflow source<select id="n8n-source"><option value="blank">Blank text starter</option><option value="current">Current Studio task settings</option></select></label>
+              <p id="n8n-source-detail" class="hint">A blank starter leaves the prompt empty for you to fill in n8n. No task runs when you download or import it.</p>
+              <div class="n8n-flow" aria-label="Workflow steps"><span>Manual trigger</span><span aria-hidden="true">→</span><span>Queue Studio task</span><span aria-hidden="true">→</span><span>Wait and check</span><span aria-hidden="true">→</span><span>Read result</span></div>
+              <p id="n8n-preview-summary" class="n8n-preview-summary" role="status">Text task · Blank starter</p>
+              <details class="n8n-help"><summary>Review included settings</summary><pre id="n8n-preview" class="technical-value"></pre></details>
+            </section>
+            <section class="n8n-step" aria-labelledby="n8n-add-heading">
+              <h3 id="n8n-add-heading"><span class="n8n-step-number">3</span>Add it to n8n</h3>
+              <div class="platform-actions"><button type="button" id="n8n-download">Download workflow JSON</button></div>
+              <ol class="n8n-instructions"><li>Open the n8n editor and create a new workflow.</li><li>Open the workflow menu (…) → <strong>Import from File</strong>, then choose the downloaded JSON.</li><li>Review <strong>Studio settings</strong>, fill in any missing input and run the workflow manually.</li></ol>
+              <details id="n8n-api-controls" class="n8n-help"><summary>Import directly with an API key</summary>
+                <p id="n8n-api-target" class="hint">Destination: Studio instance at 127.0.0.1:5680.</p>
+                <label>n8n API key<input id="n8n-key" type="password" maxlength="8192" autocomplete="off" spellcheck="false" aria-describedby="n8n-key-help"></label>
+                <p id="n8n-key-help" class="hint">In n8n, open Settings → n8n API → Create an API key. Allow workflow creation and listing if scopes are available. The key is used only for the requested API call; it is not saved or included in the workflow.</p>
+                <div class="platform-actions"><button type="button" class="secondary" id="n8n-verify">Verify API key</button><button type="button" class="secondary" id="n8n-import" disabled>Create inactive workflow</button></div>
+                <p class="hint">Creates one new workflow in the selected instance. It does not run it or modify existing workflows. Manual file import above works without an API key.</p>
+              </details>
+              <p id="n8n-message" class="n8n-message" role="status" aria-live="polite" hidden></p>
+              <a id="n8n-workflow-link" target="_blank" rel="noopener noreferrer" hidden>Open the new workflow</a>
+            </section>
+            <details class="n8n-help"><summary>Results, files and troubleshooting</summary>
+              <dl class="n8n-faq"><dt>Where does the result go?</dt><dd>The task appears in Studio's queue. The final n8n node returns its result JSON and available file links. Automated media jobs use Studio's working storage; use Save results in the queue to choose a folder.</dd><dt>Can I include an uploaded file?</dt><dd>Browser uploads and save-folder grants are not embedded in a workflow. Current-task export is blocked when it would lose an attachment. Start with the blank template and configure persistent, API-compatible file inputs in n8n for file-based tasks.</dd><dt>Why is the task waiting?</dt><dd>n8n uses the same sequential queue, GPU and RAM protections as the Studio. Waiting for RAM is not a failed connection.</dd><dt>What happens if I stop the workflow?</dt><dd>An accepted Studio task continues. Cancel it from the Studio task queue if needed. The template waits for up to 65 minutes; it does not retry failed model jobs automatically.</dd></dl>
+              <p class="hint">JavaScript Code nodes are available in the Studio instance. Its n8n Python Code runner is not configured; Studio's Python model workers still run through the HTTP nodes.</p>
+              <p id="n8n-note" class="hint">n8n is an optional, separately licensed runtime. Its editor opens separately and is not bundled into the Studio package.</p>
+              <p class="hint"><a href="https://docs.n8n.io/build/manage-workflows/export-and-import/" target="_blank" rel="noopener noreferrer">n8n import guide</a> · <a href="https://docs.n8n.io/connect/n8n-api/authentication/" target="_blank" rel="noopener noreferrer">API key guide</a></p>
+            </details>
+          </div>
+        </details>
+      </div>
+    </details>
+  </main>
+  <dialog id="model-dialog" class="model-dialog" aria-labelledby="model-dialog-title">
+    <div class="model-dialog-heading"><h2 id="model-dialog-title">Models and architecture</h2><button type="button" class="secondary" id="model-dialog-close">Close</button></div>
+    <nav id="model-dialog-tabs" class="platform-actions" aria-label="Model views">
+      <button type="button" class="secondary" data-view="library">Model library</button>
+      <button type="button" class="secondary" data-view="explorer">Architecture and layers</button>
+      <button type="button" class="secondary" data-view="import">Import weights</button>
+    </nav>
+    <div class="model-dialog-content">
+      <div id="model-graph-entry" class="explorer-heading" hidden>
+        <div><h3>Model explorer</h3><p class="hint">Choose a model and component to inspect its structure.</p></div>
+        <a id="open-model-graph" class="secondary action-link" href="/model-graph" target="_blank" rel="noopener noreferrer" title="Open the model graph explorer in a new tab">Graph canvas</a>
+      </div>
+      <div id="model-dialog-body"></div>
+    </div>
+  </dialog>
+  <footer>Local only · 127.0.0.1:8002</footer>
+  <script src="/dashboard-data.js?v=native-preview-1"></script>
+  <script src="/model-explorer.js?v=native-preview-1"></script>
+  <script src="/n8n-panel.js?v=native-preview-1"></script>
+  <script src="/model-import.js?v=native-preview-1"></script>
+  <script src="/native-setup.js?v=native-preview-1"></script>
+  <script src="/model-panel.js?v=native-preview-1"></script>
+  <script src="/app.js?v=native-preview-1"></script>
+</body>
+</html>

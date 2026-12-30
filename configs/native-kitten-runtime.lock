@@ -1,0 +1,4 @@
+# Fixed KittenML 0.8.1 package for vocabulary metadata only. Dependencies are
+# provided by native-tts-requirements.lock; no package discovery or model fetch.
+kittentts @ https://github.com/KittenML/KittenTTS/releases/download/0.8.1/kittentts-0.8.1-py3-none-any.whl \
+    --hash=sha256:482a436c4f1f3192153710376e459ff3689517ebcda7c2b051e2fd4187b41851
