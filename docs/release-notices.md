@@ -16,9 +16,9 @@ remain in effect for their respective components.
 
 The small public ZIPs contain the source, installer entry points and viewer.
 They exclude model weights, installed Python environments, FFmpeg and n8n.
-The installers fetch pinned dependencies after confirmation. Some CI artifacts
-also include a pinned [uv distribution](https://github.com/astral-sh/uv/tree/0.13.3).
-The release ZIPs built without that option download uv during installation.
+The installers fetch pinned dependencies after confirmation. CI tests the same
+small ZIPs distributed in the preview. The optional `--bundle-uv` build flag
+adds the pinned [uv distribution](https://github.com/astral-sh/uv/tree/0.13.3).
 
 ## Legacy private Windows backup
 

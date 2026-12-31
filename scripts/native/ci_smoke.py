@@ -42,13 +42,14 @@ def main():
     setup = None
     if args.platform.startswith('windows'):
         setup = builder.compile_windows_setup(ROOT, temporary/'Setup.exe')
-    result = builder.build_native(ROOT, output, args.platform, bundle_uv=True,
+    # Test and upload the same small archive that users will download.
+    result = builder.build_native(ROOT, output, args.platform, bundle_uv=False,
         windows_setup=setup, reserve_bytes=0)
     extracted = temporary/'native-extracted'
     safe_extract(output, extracted)
     config = json.loads((extracted/'configs/native-platforms.json').read_text(encoding='utf-8'))
     pin = config['uv'][args.platform]
-    archive = extracted/'native-tools'/pin['name']
+    archive = builder.fetch_uv(pin, temporary)
     uv = temporary/('fixture-uv.exe' if args.platform.startswith('windows') else 'fixture-uv')
     if args.platform.startswith('windows'):
         with zipfile.ZipFile(archive) as reader, uv.open('xb') as writer:
